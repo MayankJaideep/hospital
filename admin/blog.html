@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Management | Admin – Dr. Samarthana</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="admin-sidebar"></aside>
+    <main class="dashboard-main">
+      <div class="dashboard-topbar">
+        <div>
+          <h1 class="dashboard-title">Blog Posts</h1>
+          <div class="dashboard-subtitle">Manage health tips and articles</div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="add-blog-btn">+ New Post</button>
+      </div>
+      <div class="dashboard-content">
+        <div class="chart-card">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th>Title</th><th>Category</th><th>Date</th><th>Read Time</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="blog-table-body"><tr><td colspan="6" style="text-align:center;padding:32px;color:var(--gray-400)">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add Blog Modal -->
+  <div class="modal-overlay" id="blog-modal">
+    <div class="modal" style="max-width:600px">
+      <div class="modal-header">
+        <div class="modal-title">New Blog Post</div>
+        <button class="modal-close" onclick="closeModal('blog-modal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Post Title <span>*</span></label>
+        <input class="form-control" id="blog-title-input" placeholder="e.g. 5 Tips for Managing Diabetes">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-control" id="blog-cat-input">
+          <option>General</option>
+          <option>Diabetes</option>
+          <option>Hypertension</option>
+          <option>Wellness</option>
+          <option>Thyroid</option>
+          <option>Seasonal Health</option>
+          <option>Patient Education</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Excerpt / Summary <span>*</span></label>
+        <textarea class="form-control" id="blog-excerpt-input" rows="4" placeholder="Brief summary of the article..."></textarea>
+      </div>
+      <div style="display:flex;gap:var(--space-3);justify-content:flex-end;margin-top:var(--space-4)">
+        <button class="btn btn-secondary" onclick="closeModal('blog-modal')">Cancel</button>
+        <button class="btn btn-primary" id="save-blog-btn">Publish Post</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

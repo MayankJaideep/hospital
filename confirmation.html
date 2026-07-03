@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Confirmed | Dr. Samarthana Vijaykumar</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    body { background: var(--gray-50); min-height: 100vh; display: flex; flex-direction: column; }
+    .confirm-page { flex: 1; padding: calc(var(--nav-height) + var(--space-10)) var(--space-6) var(--space-12); display: flex; align-items: flex-start; justify-content: center; }
+    .confetti-bar { background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary)); height: 4px; animation: shimmer 2s linear infinite; background-size: 200% auto; }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <div class="confetti-bar"></div>
+
+  <main class="confirm-page">
+    <div class="confirmation-card">
+      <div class="confirmation-header">
+        <div class="confirmation-icon">✅</div>
+        <h2 style="color:white;margin-bottom:var(--space-2)">Appointment Confirmed!</h2>
+        <p style="color:rgba(255,255,255,0.85)">Your booking has been received. We look forward to seeing you.</p>
+        <div class="ref-number" id="ref-number">SVL00000000</div>
+        <p style="color:rgba(255,255,255,0.65);font-size:var(--text-xs);margin-top:var(--space-2)">Your Unique Reference Number</p>
+      </div>
+
+      <div class="confirmation-body">
+        <div style="text-align:center;margin-bottom:var(--space-6)">
+          <div style="font-size:var(--text-sm);color:var(--gray-500)">Save this reference number for future queries</div>
+        </div>
+
+        <div id="confirmation-details"></div>
+
+        <div style="background:var(--primary-light);border-radius:var(--radius-lg);padding:var(--space-5);margin:var(--space-6) 0;border:1px solid var(--primary-mid)">
+          <div style="font-weight:var(--fw-semi);color:var(--primary);margin-bottom:var(--space-3);font-size:var(--text-sm)">📍 Clinic Location</div>
+          <p style="font-size:var(--text-sm);color:var(--gray-600)">Samarthana Clinic, #42, 3rd Cross, Koramangala 5th Block, Bangalore – 560 095</p>
+          <p style="font-size:var(--text-sm);color:var(--gray-500);margin-top:var(--space-2)">📞 +91 98765 43210</p>
+        </div>
+
+        <div style="background:var(--info-light);border-radius:var(--radius-md);padding:var(--space-4);font-size:var(--text-sm);color:var(--gray-600);margin-bottom:var(--space-6);border-left:3px solid var(--info)">
+          <strong>What to bring:</strong> Previous medical reports, insurance card (if applicable), and any current medications.
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+          <a href="patient/dashboard.html" class="btn btn-primary btn-block" id="dashboard-btn">View My Appointments →</a>
+          <button class="btn btn-secondary btn-block" onclick="addToCalendar()">📅 Add to Calendar</button>
+          <a href="index.html" class="btn btn-ghost btn-block">← Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="float-placeholder"></div>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const booking = JSON.parse(localStorage.getItem('lastBooking') || 'null');
+
+      if (!booking) {
+        document.getElementById('confirmation-details').innerHTML = '<p style="text-align:center;color:var(--gray-400)">No recent booking found. <a href="book.html" style="color:var(--primary)">Book an appointment</a>.</p>';
+        return;
+      }
+
+      document.getElementById('ref-number').textContent = booking.refNumber;
+
+      const details = [
+        { label: 'Service', value: booking.service || '—' },
+        { label: 'Consultation Type', value: booking.type === 'video' ? '📹 Video Consultation' : '🏥 Clinic Visit' },
+        { label: 'Date', value: window.formatDate ? window.formatDate(booking.date) : booking.date },
+        { label: 'Time', value: booking.time },
+        { label: 'Patient Name', value: booking.patientName },
+        { label: 'Phone', value: booking.patientPhone },
+        { label: 'Consultation Fee', value: booking.fee || '₹500' },
+        { label: 'Payment', value: 'Pay at Clinic' },
+        { label: 'Status', value: '⏳ Pending Confirmation' },
+      ];
+
+      document.getElementById('confirmation-details').innerHTML = details.map(d => `
+        <div class="confirmation-detail">
+          <span class="label">${d.label}</span>
+          <span class="value">${d.value}</span>
+        </div>`).join('');
+
+      // Confetti effect
+      launchConfetti();
+    });
+
+    function addToCalendar() {
+      const booking = JSON.parse(localStorage.getItem('lastBooking') || 'null');
+      if (!booking) return;
+      const start = new Date(booking.date + 'T' + convertTime(booking.time));
+      const end = new Date(start.getTime() + 30 * 60000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Appointment – Dr. Samarthana')}&dates=${fmt(start)}/${fmt(end)}&details=${encodeURIComponent('Reference: ' + booking.refNumber)}&location=${encodeURIComponent('Samarthana Clinic, Koramangala, Bangalore')}`;
+      window.open(url, '_blank');
+    }
+
+    function convertTime(t) {
+      if (!t) return '09:00:00';
+      const [time, period] = t.split(' ');
+      let [h, m] = time.split(':').map(Number);
+      if (period === 'PM' && h !== 12) h += 12;
+      if (period === 'AM' && h === 12) h = 0;
+      return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00`;
+    }
+
+    function launchConfetti() {
+      const colors = ['#1A7F8E','#4ECDC4','#27AE60','#F39C12','#3498DB'];
+      for (let i = 0; i < 60; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.style.cssText = `position:fixed;top:0;left:${Math.random()*100}%;width:8px;height:8px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:2px;animation:fall ${1+Math.random()*2}s ease-out forwards;z-index:9999;transform:rotate(${Math.random()*360}deg)`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 3000);
+        }, i * 50);
+      }
+      const style = document.createElement('style');
+      style.textContent = '@keyframes fall{from{transform:translateY(-20px) rotate(0);opacity:1}to{transform:translateY(100vh) rotate(720deg);opacity:0}}';
+      document.head.appendChild(style);
+    }
+  </script>
+</body>
+</html>

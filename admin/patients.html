@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Records | Admin – Dr. Samarthana</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="admin-sidebar"></aside>
+    <main class="dashboard-main">
+      <div class="dashboard-topbar">
+        <div>
+          <h1 class="dashboard-title">Patient Records</h1>
+          <div class="dashboard-subtitle" id="patients-count">Loading...</div>
+        </div>
+        <div class="search-bar" style="min-width:220px">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search by name or email..." id="patients-search">
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <div class="chart-card">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Contact</th>
+                  <th>Blood Group</th>
+                  <th>Gender</th>
+                  <th>Total Visits</th>
+                  <th>Joined</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="patients-table-body">
+                <tr><td colspan="7" style="text-align:center;padding:32px;color:var(--gray-400)">Loading patients...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

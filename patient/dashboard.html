@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | Patient Portal – Dr. Samarthana</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="patient-sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon" style="width:36px;height:36px;font-size:1rem;border-radius:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),var(--accent));color:white">✦</div>
+        <div class="logo-text">
+          <div class="logo-name" style="font-size:0.875rem;color:white">Patient Portal</div>
+          <div class="logo-title" style="font-size:0.7rem">Dr. Samarthana Clinic</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">My Health</div>
+          <a class="sidebar-link active" href="dashboard.html">
+            <span class="icon">📊</span> Dashboard
+          </a>
+          <a class="sidebar-link" href="profile.html">
+            <span class="icon">👤</span> My Profile
+          </a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Appointments</div>
+          <a class="sidebar-link" href="../book.html">
+            <span class="icon">➕</span> Book Appointment
+          </a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">Resources</div>
+          <a class="sidebar-link" href="../blog.html">
+            <span class="icon">📰</span> Health Tips
+          </a>
+          <a class="sidebar-link" href="../contact.html">
+            <span class="icon">📞</span> Contact Clinic
+          </a>
+          <a class="sidebar-link" href="../index.html">
+            <span class="icon">🌐</span> Main Website
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="sidebar-avatar">?</div>
+          <div>
+            <div class="sidebar-user-name" data-user-name>Patient</div>
+            <div class="sidebar-user-role">Patient Account</div>
+          </div>
+        </div>
+        <button id="patient-logout-btn" class="btn btn-sm btn-danger btn-block" style="margin-top:8px">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Topbar -->
+      <div class="dashboard-topbar">
+        <div>
+          <h1 class="dashboard-title">My Dashboard</h1>
+          <div class="dashboard-subtitle" data-user-since>Loading...</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--space-3)">
+          <a href="../book.html" class="btn btn-primary btn-sm">+ Book Appointment</a>
+          <button class="notification-btn" title="Notifications">
+            🔔<div class="notification-dot"></div>
+          </button>
+          <button class="hamburger" style="display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px" id="sidebar-toggle">
+            <span style="display:block;width:22px;height:2px;background:var(--gray-700);border-radius:2px"></span>
+            <span style="display:block;width:22px;height:2px;background:var(--gray-700);border-radius:2px"></span>
+            <span style="display:block;width:22px;height:2px;background:var(--gray-700);border-radius:2px"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Welcome Banner -->
+        <div style="background:linear-gradient(135deg,var(--navy),var(--primary));border-radius:var(--radius-xl);padding:var(--space-6) var(--space-8);color:white;margin-bottom:var(--space-6);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-4)">
+          <div>
+            <h2 style="color:white;margin-bottom:4px">Hello, <span data-user-name>there</span>! 👋</h2>
+            <p style="color:rgba(255,255,255,0.75);font-size:var(--text-sm)">Here's a summary of your health journey with Dr. Samarthana.</p>
+          </div>
+          <a href="../book.html" class="btn btn-sm" style="background:white;color:var(--primary)">📅 Book Appointment</a>
+        </div>
+
+        <!-- Stats -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);margin-bottom:var(--space-6)">
+          <div class="stat-card">
+            <div class="stat-icon primary">📅</div>
+            <div>
+              <div class="stat-value" id="stat-upcoming">0</div>
+              <div class="stat-label">Upcoming Appointments</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon success">✅</div>
+            <div>
+              <div class="stat-value" id="stat-completed">0</div>
+              <div class="stat-label">Completed Visits</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon info">📋</div>
+            <div>
+              <div class="stat-value" id="stat-total">0</div>
+              <div class="stat-label">Total Appointments</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div style="background:white;border-radius:var(--radius-xl);box-shadow:var(--shadow-md);overflow:hidden">
+          <div class="tabs" style="padding:var(--space-4) var(--space-6) 0;border-bottom:2px solid var(--gray-100)">
+            <button class="tab-btn active" data-tab="upcoming-panel">📅 Upcoming</button>
+            <button class="tab-btn" data-tab="history-panel">🕐 History</button>
+            <button class="tab-btn" data-tab="prescriptions-panel">💊 Prescriptions</button>
+          </div>
+          <div style="padding:var(--space-6)">
+            <div class="tab-panel active" id="upcoming-panel">
+              <div id="upcoming-appointments"></div>
+            </div>
+            <div class="tab-panel" id="history-panel">
+              <div id="appointment-history"></div>
+            </div>
+            <div class="tab-panel" id="prescriptions-panel">
+              <div id="prescriptions-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/patient-dashboard.js"></script>
+  <script>
+    // Sidebar toggle for mobile
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = JSON.parse(localStorage.getItem('patientUser') || 'null');
+      if (user) {
+        const av = document.getElementById('sidebar-avatar');
+        if (av) av.textContent = window.getInitials ? window.getInitials(user.name) : user.name[0];
+      }
+      const toggle = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('patient-sidebar');
+      toggle?.addEventListener('click', () => sidebar?.classList.toggle('open'));
+      if (window.innerWidth <= 1024) {
+        if (toggle) toggle.style.display = 'flex';
+      }
+    });
+  </script>
+  <style>
+    @media (max-width:1024px) {
+      #sidebar-toggle { display: flex !important; }
+    }
+  </style>
+</body>
+</html>

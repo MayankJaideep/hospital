@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials | Admin – Dr. Samarthana</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="admin-sidebar"></aside>
+    <main class="dashboard-main">
+      <div class="dashboard-topbar">
+        <div>
+          <h1 class="dashboard-title">Testimonials</h1>
+          <div class="dashboard-subtitle">Review and moderate patient testimonials</div>
+        </div>
+      </div>
+      <div class="dashboard-content">
+        <div class="chart-card">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th>Patient</th><th>Rating</th><th>Review</th><th>Condition</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="testimonials-table-body"><tr><td colspan="6" style="text-align:center;padding:32px;color:var(--gray-400)">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services Management | Admin – Dr. Samarthana</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="admin-sidebar"></aside>
+    <main class="dashboard-main">
+      <div class="dashboard-topbar">
+        <div>
+          <h1 class="dashboard-title">Services</h1>
+          <div class="dashboard-subtitle">Manage clinic services and pricing</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Service added!','success')">+ Add Service</button>
+      </div>
+      <div class="dashboard-content">
+        <div class="chart-card">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr><th>Service</th><th>Duration</th><th>Fee</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="services-table-body"><tr><td colspan="5" style="text-align:center;padding:32px;color:var(--gray-400)">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Patient Portal – Dr. Samarthana</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="patient-sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon" style="width:36px;height:36px;font-size:1rem;border-radius:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),var(--accent));color:white">✦</div>
+        <div class="logo-text">
+          <div class="logo-name" style="font-size:0.875rem;color:white">Patient Portal</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <a class="sidebar-link" href="dashboard.html"><span class="icon">📊</span> Dashboard</a>
+          <a class="sidebar-link active" href="profile.html"><span class="icon">👤</span> My Profile</a>
+          <a class="sidebar-link" href="../book.html"><span class="icon">➕</span> Book Appointment</a>
+          <a class="sidebar-link" href="../index.html"><span class="icon">🌐</span> Main Website</a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="sidebar-avatar">?</div>
+          <div>
+            <div class="sidebar-user-name" data-user-name>Patient</div>
+            <div class="sidebar-user-role">Patient Account</div>
+          </div>
+        </div>
+        <button id="patient-logout-btn" class="btn btn-sm btn-danger btn-block" style="margin-top:8px">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-topbar">
+        <div>
+          <h1 class="dashboard-title">My Profile</h1>
+          <div class="dashboard-subtitle">Manage your personal and health information</div>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Profile Header -->
+        <div class="profile-header">
+          <div class="profile-avatar-large" id="profile-avatar">?</div>
+          <div>
+            <div class="profile-name" id="profile-name">Loading...</div>
+            <div class="profile-since" data-user-since>Member</div>
+            <div style="display:flex;gap:var(--space-3);margin-top:var(--space-3)">
+              <span class="badge" style="background:rgba(255,255,255,0.15);color:white;font-size:var(--text-xs)" id="profile-blood">Blood: —</span>
+              <span class="badge" style="background:rgba(255,255,255,0.15);color:white;font-size:var(--text-xs)" id="profile-gender-badge">Gender: —</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)">
+          <!-- Personal Info -->
+          <div style="background:white;border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-md)">
+            <h3 style="margin-bottom:var(--space-5)">Personal Information</h3>
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="form-control" id="edit-name" type="text">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input class="form-control" id="edit-email" type="email">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input class="form-control" id="edit-phone" type="tel">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date of Birth</label>
+              <input class="form-control" id="edit-dob" type="date">
+            </div>
+            <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+          </div>
+
+          <!-- Health Info -->
+          <div style="background:white;border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-md)">
+            <h3 style="margin-bottom:var(--space-5)">Health Information</h3>
+            <div class="form-group">
+              <label class="form-label">Gender</label>
+              <select class="form-control" id="edit-gender">
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Blood Group</label>
+              <select class="form-control" id="edit-blood">
+                <option value="">Select</option>
+                ${['A+','A-','B+','B-','AB+','AB-','O+','O-'].map(b => `<option value="${b}">${b}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Known Allergies</label>
+              <textarea class="form-control" id="edit-allergies" rows="3" placeholder="e.g. Penicillin, Sulfa drugs..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Chronic Conditions</label>
+              <textarea class="form-control" id="edit-conditions" rows="3" placeholder="e.g. Diabetes Type 2, Hypertension..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="saveProfile()">Save Health Info</button>
+          </div>
+        </div>
+
+        <!-- Security -->
+        <div style="background:white;border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-md);margin-top:var(--space-6)">
+          <h3 style="margin-bottom:var(--space-5)">🔐 Security</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <input class="form-control" id="new-password" type="password" placeholder="Enter new password">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirm Password</label>
+              <input class="form-control" id="confirm-password" type="password" placeholder="Confirm new password">
+            </div>
+          </div>
+          <button class="btn btn-secondary" onclick="changePassword()">Update Password</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = JSON.parse(localStorage.getItem('patientUser') || 'null');
+      if (!user) { window.location.href = 'login.html'; return; }
+
+      // Fill UI
+      document.querySelectorAll('[data-user-name]').forEach(el => el.textContent = user.name);
+      const av = document.getElementById('sidebar-avatar');
+      if (av) av.textContent = window.getInitials(user.name);
+      document.getElementById('profile-avatar').textContent = window.getInitials(user.name);
+      document.getElementById('profile-name').textContent = user.name;
+      document.getElementById('profile-blood').textContent = 'Blood: ' + (user.blood || 'Unknown');
+      document.getElementById('profile-gender-badge').textContent = 'Gender: ' + (user.gender || 'Unknown');
+      document.querySelectorAll('[data-user-since]').forEach(el => el.textContent = 'Member since ' + (user.joined ? new Date(user.joined).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }) : 'Recently'));
+
+      // Fill form
+      document.getElementById('edit-name').value = user.name || '';
+      document.getElementById('edit-email').value = user.email || '';
+      document.getElementById('edit-phone').value = user.phone || '';
+      document.getElementById('edit-dob').value = user.dob || '';
+      document.getElementById('edit-gender').value = user.gender || '';
+      document.getElementById('edit-blood').value = user.blood || '';
+
+      document.getElementById('patient-logout-btn')?.addEventListener('click', () => {
+        if (confirm('Sign out?')) window.logoutPatient();
+      });
+    });
+
+    function saveProfile() {
+      const updates = {
+        name: document.getElementById('edit-name').value.trim(),
+        email: document.getElementById('edit-email').value.trim(),
+        phone: document.getElementById('edit-phone').value.trim(),
+        dob: document.getElementById('edit-dob').value,
+        gender: document.getElementById('edit-gender').value,
+        blood: document.getElementById('edit-blood').value,
+      };
+      if (!updates.name || !updates.email) { showToast('Name and email are required', 'error'); return; }
+      const result = window.updatePatientProfile(updates);
+      if (result.success) { showToast('Profile updated successfully!', 'success'); }
+      else { showToast('Failed to update profile', 'error'); }
+    }
+
+    function changePassword() {
+      const np = document.getElementById('new-password').value;
+      const cp = document.getElementById('confirm-password').value;
+      if (!np || np.length < 6) { showToast('Password must be at least 6 characters', 'error'); return; }
+      if (np !== cp) { showToast('Passwords do not match', 'error'); return; }
+      const result = window.updatePatientProfile({ password: np });
+      if (result.success) {
+        showToast('Password updated successfully!', 'success');
+        document.getElementById('new-password').value = '';
+        document.getElementById('confirm-password').value = '';
+      }
+    }
+  </script>
+</body>
+</html>

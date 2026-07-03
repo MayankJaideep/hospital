@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frequently asked questions about Dr. Samarthana Vijaykumar's clinic – appointments, fees, video consultations, insurance, and more.">
+  <title>FAQ | Dr. Samarthana Vijaykumar – Bangalore</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>FAQ</span></nav>
+      <h1>Frequently Asked Questions</h1>
+      <p>Find answers to common questions about appointments, services, and clinic policies.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container" style="max-width:800px">
+      <!-- Category Filters -->
+      <div class="faq-categories">
+        <button class="faq-cat-btn active" data-cat="all">All</button>
+        <button class="faq-cat-btn" data-cat="appointments">📅 Appointments</button>
+        <button class="faq-cat-btn" data-cat="fees">💳 Fees</button>
+        <button class="faq-cat-btn" data-cat="video">📹 Video Consult</button>
+        <button class="faq-cat-btn" data-cat="services">🩺 Services</button>
+        <button class="faq-cat-btn" data-cat="general">ℹ️ General</button>
+      </div>
+
+      <div id="faq-container"></div>
+
+      <!-- Still have questions -->
+      <div style="text-align:center;background:var(--primary-light);border-radius:var(--radius-2xl);padding:var(--space-10);margin-top:var(--space-12)" class="reveal">
+        <div style="font-size:3rem;margin-bottom:var(--space-4)">💬</div>
+        <h2>Still Have Questions?</h2>
+        <p style="color:var(--gray-500);margin:var(--space-4) 0 var(--space-6)">Our team is happy to help. Contact us via WhatsApp or the contact form.</p>
+        <div style="display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap">
+          <a href="https://wa.me/919876543210" target="_blank" class="btn btn-primary">💬 WhatsApp Us</a>
+          <a href="contact.html" class="btn btn-secondary">📝 Contact Form</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <div id="float-placeholder"></div>
+  <script src="js/main.js"></script>
+  <script>
+    const faqs = [
+      { cat:'appointments', q:'How do I book an appointment?', a:'You can book an appointment online through our website by clicking "Book Appointment" and following the 4-step process. Alternatively, you can call us at +91 98765 43210 or WhatsApp us.' },
+      { cat:'appointments', q:'Can I reschedule or cancel my appointment?', a:'Yes. You can cancel or reschedule through your Patient Dashboard (patient/dashboard.html) at least 24 hours before your appointment. For last-minute changes, please call the clinic directly.' },
+      { cat:'appointments', q:'How early should I arrive for a clinic visit?', a:'We recommend arriving 10–15 minutes early for your first visit to complete any paperwork. For follow-up visits, arriving 5 minutes early is sufficient.' },
+      { cat:'appointments', q:'Will I get a reminder before my appointment?', a:'Yes, you will receive a booking confirmation immediately after booking. We recommend adding the appointment to your calendar using the "Add to Calendar" button on the confirmation page.' },
+      { cat:'fees', q:'What are the consultation fees?', a:'Fees vary by service: General Consultation (₹500), Diabetes Management (₹700), Video Consultation (₹400), Preventive Health Check (₹900). Full fee details are shown during booking.' },
+      { cat:'fees', q:'What payment methods are accepted?', a:'We accept cash, all UPI methods (GPay, PhonePe, Paytm), credit/debit cards, and online payment via Razorpay. You can also opt to pay at the clinic.' },
+      { cat:'fees', q:'Is health insurance accepted?', a:'We accept most major health insurance cards including Star Health, HDFC Ergo, Niva Bupa, and others. Please carry your insurance card and confirm with us beforehand for specific coverage queries.' },
+      { cat:'video', q:'How does the video consultation work?', a:'After booking a video consultation, you will receive a secure video call link via email and SMS 30 minutes before your appointment. Simply click the link at the scheduled time to join. No app download required.' },
+      { cat:'video', q:'What equipment do I need for a video consultation?', a:'A smartphone, tablet, or computer with a working camera, microphone, and stable internet connection is all you need.' },
+      { cat:'video', q:'Can I get a prescription through a video consultation?', a:'Yes. After the consultation, Dr. Samarthana will send a digital e-prescription to your registered email address, which is valid at all pharmacies.' },
+      { cat:'services', q:'Does Dr. Samarthana treat children?', a:'Dr. Samarthana primarily treats adults (18 years and above). For paediatric care, we recommend consulting a paediatrician. However, we do see adolescents (15–17) with parental consent.' },
+      { cat:'services', q:'Can I get my lab reports reviewed?', a:'Absolutely. We offer a dedicated "Lab Report Review" service (₹350, 15 min) where Dr. Samarthana explains your reports and recommends next steps.' },
+      { cat:'general', q:'Where is the clinic located?', a:'Samarthana Clinic is located at #42, 3rd Cross, Koramangala 5th Block, Bangalore – 560 095. It is easily accessible from Koramangala, BTM Layout, HSR Layout, and Indiranagar.' },
+      { cat:'general', q:'Is parking available at the clinic?', a:'Yes, we have limited parking available within the premises. Street parking is also available nearby. The clinic is also accessible via BMTC bus and Namma Metro (Koramangala station).' },
+      { cat:'general', q:'How do I access my previous prescriptions?', a:'Log in to your Patient Dashboard and go to the "Prescriptions" tab. You can view and download all prescriptions from your completed appointments.' },
+    ];
+
+    let currentCat = 'all';
+
+    function renderFaqs() {
+      const container = document.getElementById('faq-container');
+      if (!container) return;
+      const filtered = currentCat === 'all' ? faqs : faqs.filter(f => f.cat === currentCat);
+      container.innerHTML = filtered.map((f, i) => `
+        <div class="accordion-item" id="faq-${i}">
+          <div class="accordion-header" onclick="toggleFaq(${i})">
+            <div class="accordion-title">${f.q}</div>
+            <div class="accordion-icon">+</div>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-body-inner">${f.a}</div>
+          </div>
+        </div>`).join('');
+    }
+
+    function toggleFaq(idx) {
+      const item = document.getElementById('faq-' + idx);
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFaqs();
+      document.querySelectorAll('.faq-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.faq-cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCat = btn.dataset.cat;
+          renderFaqs();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

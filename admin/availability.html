@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Availability & Timings | Admin – Dr. Samarthana</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="admin-sidebar"></aside>
+    <main class="dashboard-main">
+      <div class="dashboard-topbar">
+        <div>
+          <h1 class="dashboard-title">Availability & Clinic Timings</h1>
+          <div class="dashboard-subtitle">Manage weekly schedule and slot availability</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Schedule saved!','success')">💾 Save Schedule</button>
+      </div>
+      <div class="dashboard-content">
+        <div class="chart-card" style="margin-bottom:var(--space-6)">
+          <div class="chart-card-header"><div class="chart-title">📅 Weekly Schedule</div></div>
+          <div class="availability-grid" id="availability-grid"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)">
+          <div class="chart-card">
+            <div class="chart-card-header"><div class="chart-title">🚫 Block Dates</div></div>
+            <div class="form-group">
+              <label class="form-label">Select Date to Block</label>
+              <input class="form-control" type="date" id="block-date">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Reason (optional)</label>
+              <input class="form-control" placeholder="e.g. Conference, Personal leave">
+            </div>
+            <button class="btn btn-primary" onclick="blockDate()">Block This Date</button>
+            <div id="blocked-dates" style="margin-top:var(--space-4)"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header"><div class="chart-title">⚙️ Slot Settings</div></div>
+            <div class="form-group">
+              <label class="form-label">Slot Duration</label>
+              <select class="form-control">
+                <option>15 minutes</option>
+                <option selected>20 minutes</option>
+                <option>30 minutes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Max Appointments Per Day</label>
+              <input class="form-control" type="number" value="24" min="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Video Slot Duration</label>
+              <select class="form-control">
+                <option selected>15 minutes</option>
+                <option>20 minutes</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="showToast('Settings saved!','success')">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    let blockedDates = [];
+    function blockDate() {
+      const d = document.getElementById('block-date')?.value;
+      if (!d) { showToast('Please select a date','error'); return; }
+      if (blockedDates.includes(d)) { showToast('Date already blocked','warning'); return; }
+      blockedDates.push(d);
+      renderBlocked();
+      showToast('Date blocked: ' + d,'success');
+    }
+    function renderBlocked() {
+      const el = document.getElementById('blocked-dates');
+      if (!el) return;
+      el.innerHTML = blockedDates.length ? blockedDates.map(d => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--danger-light);border-radius:8px;margin-bottom:6px;font-size:var(--text-sm)">
+          <span style="color:var(--danger)">🚫 ${d}</span>
+          <button onclick="unblockDate('${d}')" style="background:none;border:none;cursor:pointer;color:var(--gray-400)">✕</button>
+        </div>`).join('') : '<p style="font-size:var(--text-sm);color:var(--gray-400)">No blocked dates</p>';
+    }
+    function unblockDate(d) { blockedDates = blockedDates.filter(x => x !== d); renderBlocked(); showToast('Date unblocked','success'); }
+    renderBlocked();
+  </script>
+</body>
+</html>

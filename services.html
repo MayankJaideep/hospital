@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Services offered by Dr. Samarthana Vijaykumar – General consultation, diabetes management, hypertension, thyroid, video consultations, and more in Bangalore.">
+  <title>Medical Services | Dr. Samarthana Vijaykumar – Bangalore</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Services</span></nav>
+      <h1>Our Medical Services</h1>
+      <p>Comprehensive, evidence-based care for a wide range of conditions — both in-clinic and via video.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="badge badge-primary">12 Specialised Services</div>
+        <h2>Expert Care for Every Health Need</h2>
+        <p>Whether you need a routine check-up or management of a chronic condition, we provide personalised care at every step.</p>
+      </div>
+      <div class="services-grid" id="services-grid"></div>
+    </div>
+  </section>
+
+  <!-- Video Consultation CTA -->
+  <section class="section bg-gray-50">
+    <div class="container">
+      <div style="background:linear-gradient(135deg,var(--navy),var(--primary));border-radius:var(--radius-2xl);padding:var(--space-12) var(--space-8);display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--space-8)" class="reveal">
+        <div>
+          <div class="badge" style="background:rgba(255,255,255,0.15);color:var(--accent);border:1px solid rgba(255,255,255,0.25);margin-bottom:var(--space-3)">📹 New</div>
+          <h2 style="color:white;margin-bottom:var(--space-3)">Video Consultation Available</h2>
+          <p style="color:rgba(255,255,255,0.8)">Get expert medical advice from home. Available 7 days a week, including evenings.</p>
+          <ul style="margin-top:var(--space-4);display:flex;flex-direction:column;gap:8px">
+            <li style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.8);font-size:var(--text-sm)"><span style="color:var(--accent)">✓</span> Secure, encrypted video platform</li>
+            <li style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.8);font-size:var(--text-sm)"><span style="color:var(--accent)">✓</span> E-prescription sent to your email</li>
+            <li style="display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.8);font-size:var(--text-sm)"><span style="color:var(--accent)">✓</span> Available for follow-ups and lab review</li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-3);align-items:center">
+          <div style="font-size:5rem">📹</div>
+          <a href="book.html?type=video" class="btn btn-lg" style="background:white;color:var(--primary)">Book Video Consult</a>
+          <div style="color:rgba(255,255,255,0.6);font-size:var(--text-sm)">From ₹400 · 15 min</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <div id="float-placeholder"></div>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const services = [
+        { id:'s1', icon:'🩺', name:'General Consultation', duration:'20 min', fee:'₹500', desc:'Comprehensive medical evaluation and diagnosis for acute illnesses, infections, and minor injuries with personalised treatment planning.', popular:false },
+        { id:'s2', icon:'💉', name:'Diabetes Management', duration:'30 min', fee:'₹700', desc:'Holistic diabetes care — blood sugar optimisation, medication review, dietary counselling, and complication prevention.', popular:true },
+        { id:'s3', icon:'❤️', name:'Hypertension Care', duration:'20 min', fee:'₹500', desc:'Blood pressure monitoring, cardiovascular risk assessment, lifestyle modification, and long-term BP management.', popular:true },
+        { id:'s4', icon:'🦋', name:'Thyroid Consultation', duration:'25 min', fee:'₹600', desc:'Evaluation and management of hypothyroidism, hyperthyroidism, thyroid nodules, and related hormonal imbalances.', popular:false },
+        { id:'s5', icon:'🔬', name:'Preventive Health Check', duration:'40 min', fee:'₹900', desc:'Full body health assessment including history review, vitals, lab interpretation, and personalised wellness roadmap.', popular:false },
+        { id:'s6', icon:'🫁', name:'Respiratory Care', duration:'20 min', fee:'₹500', desc:'Diagnosis and management of asthma, COPD, bronchitis, recurrent respiratory infections and breathing difficulties.', popular:false },
+        { id:'s7', icon:'👴', name:'Geriatric Consultation', duration:'30 min', fee:'₹700', desc:'Specialised care for elderly patients — multi-morbidity management, fall prevention, memory concerns, and medication review.', popular:false },
+        { id:'s8', icon:'📹', name:'Video Consultation', duration:'15 min', fee:'₹400', desc:'Convenient online consultations via secure video call — ideal for follow-ups, minor ailments, and lab report reviews.', popular:true },
+        { id:'s9', icon:'📋', name:'Second Opinion', duration:'30 min', fee:'₹800', desc:'Expert second opinion on diagnoses, treatment plans, or lab results — helping you make informed medical decisions.', popular:false },
+        { id:'s10', icon:'🧪', name:'Lab Report Review', duration:'15 min', fee:'₹350', desc:'Detailed interpretation of blood tests, imaging reports, and other lab results with actionable guidance.', popular:false },
+        { id:'s11', icon:'🥗', name:'Lifestyle & Nutrition', duration:'30 min', fee:'₹650', desc:'Evidence-based dietary and lifestyle counselling for weight management, metabolic health, and chronic disease prevention.', popular:false },
+        { id:'s12', icon:'💊', name:'Vaccination Consultation', duration:'15 min', fee:'₹300', desc:'Adult vaccination schedule review, travel vaccinations, flu shots, and immunisation guidance.', popular:false },
+      ];
+
+      const grid = document.getElementById('services-grid');
+      if (grid) {
+        grid.innerHTML = services.map((s, i) => `
+          <div class="service-card reveal reveal-delay-${(i%3)+1}">
+            ${s.popular ? '<div class="service-badge">Most Booked</div>' : ''}
+            <div class="service-icon"><span class="icon">${s.icon}</span></div>
+            <div class="service-title">${s.name}</div>
+            <div class="service-desc">${s.desc}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--gray-100)">
+              <div style="font-size:var(--text-sm);color:var(--gray-400)">⏱ ${s.duration} &nbsp;•&nbsp; ${s.fee}</div>
+              <a href="book.html?service=${s.id}" class="btn btn-sm btn-primary">Book Now</a>
+            </div>
+          </div>`).join('');
+      }
+    });
+  </script>
+</body>
+</html>

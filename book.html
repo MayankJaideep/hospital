@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book an appointment with Dr. Samarthana Vijaykumar. Choose clinic visit or video consultation, pick your date and time, and confirm your booking in minutes.">
+  <title>Book Appointment | Dr. Samarthana Vijaykumar – Bangalore</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    body { background: var(--gray-50); padding-top: var(--nav-height); }
+    .booking-header { background: linear-gradient(135deg, var(--navy), var(--primary)); padding: var(--space-10) 0 var(--space-6); color: white; text-align: center; }
+    .booking-header h1 { color: white; margin-bottom: var(--space-2); }
+    .booking-header p { color: rgba(255,255,255,0.8); }
+    .booking-container { max-width: 1200px; margin: 0 auto; padding: var(--space-8) var(--space-6); }
+    .booking-step { display: none; }
+    .booking-step.active { display: block; animation: fadeIn 0.3s ease; }
+    .step-card { background: white; border-radius: var(--radius-xl); padding: var(--space-8); box-shadow: var(--shadow-md); }
+    .step-title { font-size: var(--text-xl); font-weight: var(--fw-bold); color: var(--navy); margin-bottom: var(--space-2); }
+    .step-subtitle { font-size: var(--text-sm); color: var(--gray-500); margin-bottom: var(--space-8); }
+    .service-select-card { display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);cursor:pointer;transition:all var(--transition-fast);margin-bottom:var(--space-2); }
+    .service-select-card:hover,.service-select-card.selected { border-color:var(--primary);background:var(--primary-light); }
+    .service-select-icon { font-size:1.5rem; }
+    .service-select-name { font-weight:var(--fw-medium);font-size:var(--text-sm);color:var(--navy); }
+    .service-select-meta { font-size:var(--text-xs);color:var(--gray-400); }
+    .service-select-check { margin-left:auto;color:var(--primary);font-weight:bold;opacity:0;font-size:1.2rem; }
+    .service-select-card.selected .service-select-check { opacity:1; }
+    .payment-option { border:1.5px solid var(--gray-200);border-radius:var(--radius-lg);padding:var(--space-4);cursor:pointer;transition:all var(--transition-fast);margin-bottom:var(--space-2);display:flex;align-items:center;gap:var(--space-3); }
+    .payment-option:hover,.payment-option.selected { border-color:var(--primary);background:var(--primary-light); }
+    .step-nav { display:flex;justify-content:space-between;align-items:center;margin-top:var(--space-8);padding-top:var(--space-6);border-top:1px solid var(--gray-100); }
+    .review-detail { display:flex;justify-content:space-between;padding:var(--space-3) 0;border-bottom:1px solid var(--gray-100);font-size:var(--text-sm); }
+    .review-detail:last-child { border:none; }
+    .review-detail .r-label { color:var(--gray-500); }
+    .review-detail .r-value { font-weight:var(--fw-medium);color:var(--navy); }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <div class="booking-header">
+    <h1>Book Your Appointment</h1>
+    <p>Secure, easy, and instant appointment booking — clinic visit or video consultation</p>
+  </div>
+
+  <!-- Step Indicator -->
+  <div style="background:white;padding:var(--space-6) 0;box-shadow:var(--shadow-sm)">
+    <div class="booking-container" style="padding-top:0;padding-bottom:0">
+      <div class="step-indicator" id="step-indicator">
+        <div class="step-item active" style="position:relative">
+          <div class="step-circle">1</div>
+          <div class="step-label">Service</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" style="position:relative">
+          <div class="step-circle">2</div>
+          <div class="step-label">Schedule</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" style="position:relative">
+          <div class="step-circle">3</div>
+          <div class="step-label">Your Details</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" style="position:relative">
+          <div class="step-circle">4</div>
+          <div class="step-label">Confirm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-container" id="booking-section">
+    <div class="booking-layout">
+      <!-- Main Steps -->
+      <div>
+        <!-- STEP 1: Service & Type -->
+        <div class="booking-step active" id="step-1">
+          <div class="step-card">
+            <div class="step-title">Choose Consultation Type</div>
+            <div class="step-subtitle">How would you like to meet Dr. Samarthana?</div>
+            <div class="consult-types mb-8">
+              <div class="consult-type-btn" data-type="clinic" id="type-clinic">
+                <div class="check-indicator"></div>
+                <span class="type-icon">🏥</span>
+                <div class="type-name">Clinic Visit</div>
+                <div class="type-desc">Koramangala, Bangalore · In-person</div>
+              </div>
+              <div class="consult-type-btn" data-type="video" id="type-video">
+                <div class="check-indicator"></div>
+                <span class="type-icon">📹</span>
+                <div class="type-name">Video Consultation</div>
+                <div class="type-desc">From anywhere · Secure video call</div>
+              </div>
+            </div>
+
+            <div class="step-title" style="font-size:var(--text-lg)">Select a Service</div>
+            <div class="step-subtitle">Choose the type of consultation you need</div>
+            <div id="services-list"></div>
+
+            <div class="step-nav">
+              <div></div>
+              <button class="btn btn-primary" id="btn-step1-next">Next: Choose Date & Time →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Date & Time -->
+        <div class="booking-step" id="step-2">
+          <div class="step-card">
+            <div class="step-title">Choose Date & Time</div>
+            <div class="step-subtitle">Select an available date from the calendar</div>
+            <div id="booking-calendar" class="calendar-wrapper mb-6"></div>
+            <div id="time-slots"></div>
+            <div class="step-nav">
+              <button class="btn btn-secondary" id="btn-step2-prev">← Back</button>
+              <button class="btn btn-primary" id="btn-step2-next">Next: Your Details →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Patient Details -->
+        <div class="booking-step" id="step-3">
+          <div class="step-card">
+            <div class="step-title">Your Details</div>
+            <div class="step-subtitle">Please provide your contact and health information</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+              <div class="form-group" style="grid-column:1/-1">
+                <label class="form-label" for="patient-name">Full Name <span>*</span></label>
+                <input class="form-control" id="patient-name" type="text" placeholder="e.g. Rajesh Kumar" autocomplete="name">
+                <div class="form-error">Full name is required</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="patient-phone">Phone Number <span>*</span></label>
+                <input class="form-control" id="patient-phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel">
+                <div class="form-error">Phone number is required</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="patient-email">Email Address <span>*</span></label>
+                <input class="form-control" id="patient-email" type="email" placeholder="your@email.com" autocomplete="email">
+                <div class="form-error">Email is required</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="patient-age">Age <span>*</span></label>
+                <input class="form-control" id="patient-age" type="number" placeholder="e.g. 35" min="1" max="120">
+                <div class="form-error">Age is required</div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="patient-gender">Gender <span>*</span></label>
+                <select class="form-control" id="patient-gender">
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other / Prefer not to say</option>
+                </select>
+                <div class="form-error">Please select gender</div>
+              </div>
+              <div class="form-group" style="grid-column:1/-1">
+                <label class="form-label" for="visit-reason">Reason for Visit <span>*</span></label>
+                <textarea class="form-control" id="visit-reason" placeholder="Briefly describe your symptoms or reason for the appointment..." rows="4"></textarea>
+                <div class="form-error">Please describe your reason for visit</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Upload Previous Reports (Optional)</label>
+              <div class="file-upload" id="report-upload" role="button" aria-label="Upload medical reports">
+                <input type="file" id="report-input" multiple accept=".pdf,.jpg,.jpeg,.png">
+                <div class="file-upload-icon">📎</div>
+                <p><strong>Click to upload</strong> or drag & drop</p>
+                <p>PDF, JPG, PNG — Max 5MB each</p>
+              </div>
+              <div id="file-list"></div>
+            </div>
+
+            <div class="step-nav">
+              <button class="btn btn-secondary" id="btn-step3-prev">← Back</button>
+              <button class="btn btn-primary" id="btn-step3-next">Next: Review & Confirm →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Review & Confirm -->
+        <div class="booking-step" id="step-4">
+          <div class="step-card">
+            <div class="step-title">Review & Confirm</div>
+            <div class="step-subtitle">Please verify your appointment details before confirming</div>
+
+            <div style="background:var(--primary-light);border-radius:var(--radius-lg);padding:var(--space-5);margin-bottom:var(--space-6);border:1px solid var(--primary-mid)">
+              <div style="font-size:var(--text-sm);font-weight:var(--fw-semi);color:var(--primary);margin-bottom:var(--space-3)">📋 Appointment Summary</div>
+              <div class="review-detail"><span class="r-label">Consultation Type</span><span class="r-value" id="review-type">—</span></div>
+              <div class="review-detail"><span class="r-label">Service</span><span class="r-value" id="review-service">—</span></div>
+              <div class="review-detail"><span class="r-label">Date</span><span class="r-value" id="review-date">—</span></div>
+              <div class="review-detail"><span class="r-label">Time</span><span class="r-value" id="review-time">—</span></div>
+              <div class="review-detail"><span class="r-label">Consultation Fee</span><span class="r-value" id="review-fee" style="color:var(--primary);font-size:var(--text-lg)">—</span></div>
+            </div>
+
+            <div style="background:var(--gray-50);border-radius:var(--radius-lg);padding:var(--space-5);margin-bottom:var(--space-6)">
+              <div style="font-size:var(--text-sm);font-weight:var(--fw-semi);color:var(--navy);margin-bottom:var(--space-3)">👤 Patient Information</div>
+              <div class="review-detail"><span class="r-label">Name</span><span class="r-value" id="review-patient-name">—</span></div>
+              <div class="review-detail"><span class="r-label">Phone</span><span class="r-value" id="review-patient-phone">—</span></div>
+              <div class="review-detail"><span class="r-label">Email</span><span class="r-value" id="review-patient-email">—</span></div>
+            </div>
+
+            <!-- Payment -->
+            <div style="margin-bottom:var(--space-6)">
+              <div style="font-size:var(--text-sm);font-weight:var(--fw-semi);color:var(--navy);margin-bottom:var(--space-3)">💳 Payment Method</div>
+              <div class="payment-option selected" data-pay="clinic">
+                <span style="font-size:1.25rem">🏥</span>
+                <div><div style="font-weight:var(--fw-medium);font-size:var(--text-sm)">Pay at Clinic</div><div style="font-size:var(--text-xs);color:var(--gray-400)">Pay when you arrive at the clinic</div></div>
+              </div>
+              <div class="payment-option" data-pay="online">
+                <span style="font-size:1.25rem">📱</span>
+                <div><div style="font-weight:var(--fw-medium);font-size:var(--text-sm)">Pay Online (UPI / Card)</div><div style="font-size:var(--text-xs);color:var(--gray-400)">Pay now via Razorpay — secure & instant</div></div>
+              </div>
+            </div>
+
+            <div style="background:var(--info-light);border-radius:var(--radius-md);padding:var(--space-4);font-size:var(--text-sm);color:var(--gray-600);margin-bottom:var(--space-6);border-left:3px solid var(--info)">
+              ℹ️ A confirmation email with your appointment details and reference number will be sent to your registered email address.
+            </div>
+
+            <div class="step-nav">
+              <button class="btn btn-secondary" id="btn-step4-prev">← Back</button>
+              <button class="btn btn-primary btn-lg" id="btn-confirm">✅ Confirm Appointment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Sidebar -->
+      <aside class="booking-sidebar" id="booking-summary-sidebar">
+        <h3>📋 Booking Summary</h3>
+        <div class="booking-summary-item"><span class="key">Type</span><span class="val" id="sum-type">—</span></div>
+        <div class="booking-summary-item"><span class="key">Service</span><span class="val" id="sum-service">—</span></div>
+        <div class="booking-summary-item"><span class="key">Date</span><span class="val" id="sum-date">—</span></div>
+        <div class="booking-summary-item"><span class="key">Time</span><span class="val" id="sum-time">—</span></div>
+        <div class="booking-summary-item"><span class="key">Fee</span><span class="val" id="sum-fee">—</span></div>
+
+        <div style="margin-top:var(--space-6);padding-top:var(--space-5);border-top:1px solid rgba(255,255,255,0.15)">
+          <div style="font-size:var(--text-xs);color:rgba(255,255,255,0.5);margin-bottom:var(--space-3)">📍 Clinic Location</div>
+          <p style="font-size:var(--text-sm);color:rgba(255,255,255,0.75);line-height:1.6">Samarthana Clinic,<br>#42, 3rd Cross, Koramangala 5th Block,<br>Bangalore – 560 095</p>
+          <a href="tel:+919876543210" class="btn btn-outline btn-sm btn-block" style="margin-top:var(--space-4)">📞 Call Clinic</a>
+        </div>
+        <div style="margin-top:var(--space-5);padding-top:var(--space-5);border-top:1px solid rgba(255,255,255,0.15)">
+          <div style="font-size:var(--text-xs);color:rgba(255,255,255,0.5);margin-bottom:var(--space-3)">🕐 Clinic Hours</div>
+          <div class="hours-table">
+            <div class="hours-row"><span class="hours-day">Mon–Fri</span><span class="hours-time">9AM–1PM, 4–8PM</span></div>
+            <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">9AM–2PM</span></div>
+            <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time closed">Closed</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="footer-placeholder"></div>
+  <div id="float-placeholder"></div>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+  <script>
+    // Sync review fields on step 4
+    document.getElementById('btn-step3-next')?.addEventListener('click', () => {
+      setTimeout(() => {
+        const n = document.getElementById('patient-name')?.value;
+        const p = document.getElementById('patient-phone')?.value;
+        const e = document.getElementById('patient-email')?.value;
+        if (n) document.getElementById('review-patient-name').textContent = n;
+        if (p) document.getElementById('review-patient-phone').textContent = p;
+        if (e) document.getElementById('review-patient-email').textContent = e;
+
+        // Also update review from booking state
+        const t = document.getElementById('sum-type').textContent;
+        const s = document.getElementById('sum-service').textContent;
+        const d = document.getElementById('sum-date').textContent;
+        const tm = document.getElementById('sum-time').textContent;
+        const f = document.getElementById('sum-fee').textContent;
+        document.getElementById('review-type').textContent = t;
+        document.getElementById('review-service').textContent = s;
+        document.getElementById('review-date').textContent = d;
+        document.getElementById('review-time').textContent = tm;
+        document.getElementById('review-fee').textContent = f;
+      }, 100);
+    });
+  </script>
+</body>
+</html>

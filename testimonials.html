@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read patient testimonials and reviews for Dr. Samarthana Vijaykumar – trusted by thousands of patients in Bangalore.">
+  <title>Patient Testimonials | Dr. Samarthana Vijaykumar</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .rating-summary { display:grid;grid-template-columns:auto 1fr;gap:var(--space-10);align-items:center;background:white;border-radius:var(--radius-2xl);padding:var(--space-8);box-shadow:var(--shadow-lg);margin-bottom:var(--space-12); }
+    .rating-big { text-align:center; }
+    .rating-number { font-size:5rem;font-weight:var(--fw-bold);color:var(--navy);font-family:var(--font-heading);line-height:1; }
+    .rating-bars { display:flex;flex-direction:column;gap:var(--space-2); }
+    .rating-bar-row { display:flex;align-items:center;gap:var(--space-3); }
+    .rating-bar-row span { font-size:var(--text-xs);color:var(--gray-500);width:40px;text-align:right; }
+    .rating-bar-track { flex:1;height:8px;background:var(--gray-100);border-radius:var(--radius-full);overflow:hidden; }
+    .rating-bar-fill { height:100%;background:linear-gradient(90deg,var(--accent),var(--primary));border-radius:var(--radius-full); }
+    @media (max-width:768px) { .rating-summary{grid-template-columns:1fr} }
+    .review-form { background:white;border-radius:var(--radius-2xl);padding:var(--space-8);box-shadow:var(--shadow-lg);margin-top:var(--space-12); }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Testimonials</span></nav>
+      <h1>What Our Patients Say</h1>
+      <p>Real stories, real experiences — trusted by thousands of patients across Bangalore.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <!-- Rating Summary -->
+      <div class="rating-summary reveal">
+        <div class="rating-big">
+          <div class="rating-number">4.9</div>
+          <div style="font-size:2rem;color:#F39C12">★★★★★</div>
+          <div style="font-size:var(--text-sm);color:var(--gray-400);margin-top:4px">Based on 600+ reviews</div>
+        </div>
+        <div>
+          <div class="rating-bars">
+            ${[5,4,3,2,1].map((r,i) => {
+              const widths = [85,10,3,1,1];
+              return `<div class="rating-bar-row">
+                <span>${r} ★</span>
+                <div class="rating-bar-track"><div class="rating-bar-fill" style="width:${widths[i]}%"></div></div>
+                <span>${widths[i]}%</span>
+              </div>`;
+            }).join('')}
+          </div>
+          <div style="display:flex;gap:var(--space-6);margin-top:var(--space-6)">
+            <div style="text-align:center"><div style="font-size:1.5rem;font-weight:var(--fw-bold);color:var(--navy)">96%</div><div style="font-size:var(--text-xs);color:var(--gray-500)">Would recommend</div></div>
+            <div style="text-align:center"><div style="font-size:1.5rem;font-weight:var(--fw-bold);color:var(--navy)">600+</div><div style="font-size:var(--text-xs);color:var(--gray-500)">Total reviews</div></div>
+            <div style="text-align:center"><div style="font-size:1.5rem;font-weight:var(--fw-bold);color:var(--navy)">4.9</div><div style="font-size:var(--text-xs);color:var(--gray-500)">Average rating</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Masonry Testimonials -->
+      <div class="testimonials-masonry" id="testimonials-container"></div>
+
+      <!-- Leave a Review -->
+      <div class="review-form reveal">
+        <h3 class="mb-2">Leave a Review</h3>
+        <p style="color:var(--gray-500);font-size:var(--text-sm);margin-bottom:var(--space-6)">Share your experience to help other patients.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+          <div class="form-group">
+            <label class="form-label" for="review-name">Your Name <span>*</span></label>
+            <input class="form-control" id="review-name" placeholder="e.g. Priya Sharma">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="review-condition">Condition Treated</label>
+            <input class="form-control" id="review-condition" placeholder="e.g. Diabetes">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rating</label>
+          <div style="display:flex;gap:var(--space-2);font-size:2rem" id="star-rating-input">
+            ${[1,2,3,4,5].map(i => `<span class="star-btn" data-val="${i}" style="cursor:pointer;color:var(--gray-200);transition:color 0.15s">★</span>`).join('')}
+          </div>
+          <input type="hidden" id="review-rating" value="5">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="review-text">Your Review <span>*</span></label>
+          <textarea class="form-control" id="review-text" rows="4" placeholder="Tell us about your experience..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="submitReview()">Submit Review</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <div id="float-placeholder"></div>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const testimonials = JSON.parse(localStorage.getItem('testimonials') || '[]').filter(t => t.approved);
+      const container = document.getElementById('testimonials-container');
+      if (container) {
+        container.innerHTML = testimonials.map(t => `
+          <div class="testimonial-card reveal">
+            <div class="star-rating">${'⭐'.repeat(t.rating)}</div>
+            <div class="testimonial-quote">&ldquo;</div>
+            <div class="testimonial-text">${t.text}</div>
+            <div class="testimonial-author">
+              <div class="author-avatar">${window.getInitials(t.name)}</div>
+              <div>
+                <div class="author-name">${t.name}</div>
+                <div class="author-detail">${t.condition} • ${t.date}</div>
+              </div>
+            </div>
+          </div>`).join('');
+      }
+
+      // Star rating input
+      let rating = 5;
+      const stars = document.querySelectorAll('.star-btn');
+      stars.forEach(star => {
+        star.addEventListener('mouseover', () => {
+          const val = parseInt(star.dataset.val);
+          stars.forEach((s, i) => s.style.color = i < val ? '#F39C12' : 'var(--gray-200)');
+        });
+        star.addEventListener('click', () => {
+          rating = parseInt(star.dataset.val);
+          document.getElementById('review-rating').value = rating;
+          stars.forEach((s, i) => { s.style.color = i < rating ? '#F39C12' : 'var(--gray-200)'; });
+        });
+      });
+      document.getElementById('star-rating-input').addEventListener('mouseleave', () => {
+        stars.forEach((s, i) => { s.style.color = i < rating ? '#F39C12' : 'var(--gray-200)'; });
+      });
+      // Default 5 stars
+      stars.forEach(s => s.style.color = '#F39C12');
+    });
+
+    function submitReview() {
+      const name = document.getElementById('review-name')?.value?.trim();
+      const text = document.getElementById('review-text')?.value?.trim();
+      const rating = parseInt(document.getElementById('review-rating')?.value || '5');
+      const condition = document.getElementById('review-condition')?.value?.trim();
+      if (!name || !text) { showToast('Please fill in your name and review', 'error'); return; }
+
+      const testimonials = JSON.parse(localStorage.getItem('testimonials') || '[]');
+      testimonials.push({
+        id: 't' + Date.now(),
+        name, rating, text, condition: condition || 'General',
+        date: new Date().toISOString().split('T')[0],
+        approved: false
+      });
+      localStorage.setItem('testimonials', JSON.stringify(testimonials));
+      showToast('Thank you! Your review has been submitted and is pending approval.', 'success');
+      document.getElementById('review-name').value = '';
+      document.getElementById('review-text').value = '';
+      document.getElementById('review-condition').value = '';
+    }
+  </script>
+</body>
+</html>

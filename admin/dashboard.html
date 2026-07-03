@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Dr. Samarthana Clinic</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="admin-sidebar"></aside>
+
+    <main class="dashboard-main">
+      <div class="dashboard-topbar">
+        <div>
+          <h1 class="dashboard-title">Dashboard Overview</h1>
+          <div class="dashboard-subtitle" id="dash-date"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--space-3)">
+          <button class="notification-btn">🔔<div class="notification-dot"></div></button>
+          <button class="hamburger" id="sidebar-toggle" style="display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px">
+            <span style="display:block;width:22px;height:2px;background:var(--gray-700);border-radius:2px"></span>
+            <span style="display:block;width:22px;height:2px;background:var(--gray-700);border-radius:2px"></span>
+            <span style="display:block;width:22px;height:2px;background:var(--gray-700);border-radius:2px"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- KPI Cards -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-4);margin-bottom:var(--space-6)">
+          <div class="stat-card">
+            <div class="stat-icon primary">📅</div>
+            <div><div class="stat-value" id="dash-today">0</div><div class="stat-label">Today's Appointments</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon success">👥</div>
+            <div><div class="stat-value" id="dash-total-patients">0</div><div class="stat-label">Total Patients</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon warning">⏳</div>
+            <div><div class="stat-value" id="dash-pending">0</div><div class="stat-label">Pending Approvals</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon info">💰</div>
+            <div><div class="stat-value" id="dash-revenue">₹0</div><div class="stat-label">Total Revenue</div></div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:var(--space-5);margin-bottom:var(--space-6)">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div class="chart-title">📊 Weekly Appointments</div>
+              <select class="form-control" style="width:auto;font-size:var(--text-xs);padding:4px 8px">
+                <option>This Week</option>
+                <option>Last Week</option>
+              </select>
+            </div>
+            <div id="weekly-chart"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div class="chart-title">🥧 Consultation Type</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-4);margin-top:var(--space-4)">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:var(--text-sm);margin-bottom:4px"><span>🏥 Clinic Visit</span><span style="font-weight:var(--fw-semi)">68%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:var(--text-sm);margin-bottom:4px"><span>📹 Video Consult</span><span style="font-weight:var(--fw-semi)">32%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:32%;background:linear-gradient(90deg,var(--accent),var(--info))"></div></div>
+              </div>
+              <div style="margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--gray-100)">
+                <div style="font-size:var(--text-xs);color:var(--gray-400);margin-bottom:var(--space-3)">Patient Satisfaction</div>
+                <div style="font-size:2rem;font-weight:var(--fw-bold);color:var(--primary)">4.9★</div>
+                <div style="font-size:var(--text-xs);color:var(--gray-400)">Based on 600+ reviews</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div style="margin-bottom:var(--space-6)">
+          <h3 style="margin-bottom:var(--space-4)">Quick Actions</h3>
+          <div class="quick-actions" id="quick-actions-grid"></div>
+        </div>
+
+        <!-- Recent Appointments -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-title">📋 Recent Appointments</div>
+            <a href="appointments.html" class="btn btn-sm btn-secondary">View All</a>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref No.</th>
+                  <th>Patient</th>
+                  <th>Service</th>
+                  <th>Date & Time</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recent-appts-body">
+                <tr><td colspan="7" style="text-align:center;color:var(--gray-400);padding:24px">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const d = new Date();
+      const el = document.getElementById('dash-date');
+      if (el) el.textContent = d.toLocaleDateString('en-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+      const toggle = document.getElementById('sidebar-toggle');
+      if (window.innerWidth <= 1024 && toggle) toggle.style.display = 'flex';
+    });
+  </script>
+  <style>
+    @media (max-width:1200px) { .dashboard-content > div:first-of-type { grid-template-columns: repeat(2,1fr) !important; } }
+    @media (max-width:768px) { .dashboard-content > div:first-of-type { grid-template-columns: 1fr !important; } }
+    @media (max-width:1024px) { #sidebar-toggle { display: flex !important; } }
+  </style>
+</body>
+</html>

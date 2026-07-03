@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Login | Dr. Samarthana Vijaykumar</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon" style="width:56px;height:56px;font-size:1.75rem;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--primary),var(--accent));color:white;margin:0 auto var(--space-3)">✦</div>
+        <div style="font-family:var(--font-heading);font-size:1.5rem;color:var(--navy);font-weight:var(--fw-bold)">Patient Portal</div>
+        <div style="font-size:var(--text-sm);color:var(--gray-400)">Samarthana Clinic</div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs" id="auth-tabs">
+        <button class="tab-btn active" data-tab="login-panel" id="tab-login">Sign In</button>
+        <button class="tab-btn" data-tab="register-panel" id="tab-register">Register</button>
+      </div>
+
+      <!-- Login Panel -->
+      <div class="tab-panel active" id="login-panel">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address</label>
+          <input class="form-control" id="login-email" type="email" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input class="form-control" id="login-password" type="password" placeholder="Your password" autocomplete="current-password">
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:var(--space-5)">
+          <a href="#" style="font-size:var(--text-sm);color:var(--primary)">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" id="login-btn">Sign In →</button>
+        <div style="background:var(--info-light);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin-top:var(--space-5);font-size:var(--text-xs);color:var(--gray-600)">
+          <strong>Demo:</strong> Register a new account, or book an appointment as a guest. Your data is saved locally.
+        </div>
+      </div>
+
+      <!-- Register Panel -->
+      <div class="tab-panel" id="register-panel">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)">
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label" for="reg-name">Full Name <span>*</span></label>
+            <input class="form-control" id="reg-name" type="text" placeholder="Priya Sharma" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email <span>*</span></label>
+            <input class="form-control" id="reg-email" type="email" placeholder="priya@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">Phone <span>*</span></label>
+            <input class="form-control" id="reg-phone" type="tel" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group" style="grid-column:1/-1">
+            <label class="form-label" for="reg-password">Password <span>*</span></label>
+            <input class="form-control" id="reg-password" type="password" placeholder="Min 6 characters">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" id="register-btn">Create Account →</button>
+        <p style="font-size:var(--text-xs);color:var(--gray-400);margin-top:var(--space-3);text-align:center">By registering, you agree to our <a href="../privacy.html" style="color:var(--primary)">Privacy Policy</a> and <a href="../terms.html" style="color:var(--primary)">Terms</a>.</p>
+      </div>
+
+      <div class="auth-switch">
+        <a href="../index.html" style="color:var(--gray-400);font-size:var(--text-sm)">← Back to main website</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // If already logged in, redirect
+      const user = JSON.parse(localStorage.getItem('patientUser') || 'null');
+      if (user) { window.location.href = 'dashboard.html'; return; }
+
+      initTabs();
+
+      document.getElementById('login-btn')?.addEventListener('click', () => {
+        const email = document.getElementById('login-email')?.value?.trim();
+        const pass = document.getElementById('login-password')?.value;
+        if (!email || !pass) { showToast('Please enter email and password', 'error'); return; }
+        const result = window.loginPatient(email, pass);
+        if (result.success) {
+          if (result.isAdmin) {
+            showToast('Admin detected! Redirecting to Admin Panel...', 'success');
+            setTimeout(() => { window.location.href = '../admin/dashboard.html'; }, 800);
+          } else {
+            showToast('Welcome back, ' + result.user.name.split(' ')[0] + '!', 'success');
+            const redirect = new URLSearchParams(window.location.search).get('redirect');
+            setTimeout(() => { window.location.href = redirect || 'dashboard.html'; }, 800);
+          }
+        } else {
+          showToast(result.message, 'error');
+        }
+      });
+
+      document.getElementById('register-btn')?.addEventListener('click', () => {
+        const name = document.getElementById('reg-name')?.value?.trim();
+        const email = document.getElementById('reg-email')?.value?.trim();
+        const phone = document.getElementById('reg-phone')?.value?.trim();
+        const pass = document.getElementById('reg-password')?.value;
+        if (!name || !email || !phone || !pass) { showToast('Please fill all required fields', 'error'); return; }
+        if (pass.length < 6) { showToast('Password must be at least 6 characters', 'error'); return; }
+        const result = window.registerPatient({ name, email, phone, password: pass });
+        if (result.success) {
+          showToast('Account created! Welcome, ' + result.user.name.split(' ')[0] + '!', 'success');
+          setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+        } else {
+          showToast(result.message, 'error');
+        }
+      });
+
+      // Enter key
+      ['login-email', 'login-password'].forEach(id => {
+        document.getElementById(id)?.addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('login-btn').click(); });
+      });
+    });
+  </script>
+</body>
+</html>

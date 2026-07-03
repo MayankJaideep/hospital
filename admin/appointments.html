@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Appointments | Admin – Dr. Samarthana</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar" id="admin-sidebar"></aside>
+    <main class="dashboard-main">
+      <div class="dashboard-topbar">
+        <div>
+          <h1 class="dashboard-title">Appointments</h1>
+          <div class="dashboard-subtitle" id="appts-count">Loading...</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--space-3)">
+          <div class="search-bar" style="min-width:220px">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Search patient, service..." id="appts-search">
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <!-- Filter Tabs -->
+        <div style="display:flex;gap:var(--space-2);margin-bottom:var(--space-5);flex-wrap:wrap">
+          <button class="btn btn-sm btn-primary" data-filter="all">All</button>
+          <button class="btn btn-sm btn-secondary" data-filter="pending">⏳ Pending</button>
+          <button class="btn btn-sm btn-secondary" data-filter="confirmed">✅ Confirmed</button>
+          <button class="btn btn-sm btn-secondary" data-filter="completed">🏁 Completed</button>
+          <button class="btn btn-sm btn-secondary" data-filter="cancelled">❌ Cancelled</button>
+        </div>
+
+        <div class="chart-card">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref No.</th>
+                  <th>Patient</th>
+                  <th>Service</th>
+                  <th>Date & Time</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                  <th>Update Status</th>
+                </tr>
+              </thead>
+              <tbody id="appts-table-body">
+                <tr><td colspan="7" style="text-align:center;padding:32px;color:var(--gray-400)">Loading appointments...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

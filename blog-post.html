@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Post | Dr. Samarthana Vijaykumar</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .post-layout { display:grid;grid-template-columns:1fr 320px;gap:var(--space-10);align-items:start; }
+    .post-sidebar { position:sticky;top:calc(var(--nav-height)+var(--space-6)); }
+    .post-content { font-size:var(--text-lg);line-height:1.8;color:var(--gray-700); }
+    .post-content h2 { font-size:1.5rem;color:var(--navy);margin:var(--space-8) 0 var(--space-4); }
+    .post-content p { margin-bottom:var(--space-5); }
+    .post-content ul { list-style:disc;padding-left:var(--space-6);margin-bottom:var(--space-5); }
+    .post-content li { margin-bottom:var(--space-2); }
+    .post-header { margin-bottom:var(--space-8); }
+    .post-hero { height:300px;background:linear-gradient(135deg,var(--primary-light),var(--primary-mid));border-radius:var(--radius-2xl);display:flex;align-items:center;justify-content:center;font-size:6rem;margin-bottom:var(--space-8); }
+    @media (max-width:1024px) { .post-layout{grid-template-columns:1fr} .post-sidebar{position:static} }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+  <div style="padding-top:var(--nav-height)"></div>
+
+  <article class="section">
+    <div class="container" style="max-width:1100px">
+      <div class="post-layout">
+        <div>
+          <div class="post-hero" id="post-hero">📝</div>
+          <div class="post-header">
+            <nav class="breadcrumb" style="background:none;padding:0;margin-bottom:var(--space-4)">
+              <a href="index.html" style="color:var(--primary)">Home</a><span style="color:var(--gray-400)"> › </span>
+              <a href="blog.html" style="color:var(--primary)">Health Tips</a><span style="color:var(--gray-400)"> › </span>
+              <span id="post-category-breadcrumb">Article</span>
+            </nav>
+            <div class="badge badge-primary mb-4" id="post-category">Category</div>
+            <h1 id="post-title">Loading...</h1>
+            <div style="display:flex;align-items:center;gap:var(--space-6);margin-top:var(--space-4);flex-wrap:wrap">
+              <div style="display:flex;align-items:center;gap:var(--space-3)">
+                <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:bold">SV</div>
+                <div>
+                  <div style="font-size:var(--text-sm);font-weight:var(--fw-semi);color:var(--navy)">Dr. Samarthana Vijaykumar</div>
+                  <div style="font-size:var(--text-xs);color:var(--gray-400)">MBBS, MD (Internal Medicine)</div>
+                </div>
+              </div>
+              <div style="font-size:var(--text-sm);color:var(--gray-400)" id="post-date"></div>
+              <div style="font-size:var(--text-sm);color:var(--gray-400)" id="post-read-time"></div>
+            </div>
+            <div class="divider divider-left" style="margin-top:var(--space-6)"></div>
+          </div>
+          <div class="post-content" id="post-content">
+            <p style="color:var(--gray-400)">Loading article...</p>
+          </div>
+          <div style="margin-top:var(--space-10);padding-top:var(--space-8);border-top:1px solid var(--gray-100)">
+            <div style="background:var(--primary-light);border-radius:var(--radius-xl);padding:var(--space-6);display:flex;align-items:center;gap:var(--space-5)">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:1.25rem;flex-shrink:0">SV</div>
+              <div>
+                <div style="font-weight:var(--fw-semi);color:var(--navy)">About the Author</div>
+                <div style="font-size:var(--text-sm);color:var(--gray-500)">Dr. Samarthana Vijaykumar, MBBS, MD (Internal Medicine), is a General Physician and Internal Medicine Specialist with 12+ years of experience at Samarthana Clinic, Koramangala, Bangalore.</div>
+                <a href="about.html" style="color:var(--primary);font-size:var(--text-sm);font-weight:var(--fw-medium)">Read full bio →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="post-sidebar">
+          <div class="card card-body mb-6" style="background:linear-gradient(135deg,var(--navy),var(--primary));color:white">
+            <div style="font-size:var(--text-sm);font-weight:var(--fw-semi);color:rgba(255,255,255,0.75);margin-bottom:var(--space-3)">💡 Have Health Questions?</div>
+            <h3 style="color:white;margin-bottom:var(--space-3)">Book a Consultation</h3>
+            <p style="color:rgba(255,255,255,0.75);font-size:var(--text-sm);margin-bottom:var(--space-4)">Get personalized medical advice from Dr. Samarthana.</p>
+            <a href="book.html" class="btn btn-sm" style="background:white;color:var(--primary)">Book Appointment</a>
+          </div>
+          <div class="card card-body">
+            <h4 style="margin-bottom:var(--space-4);color:var(--navy)">More Health Tips</h4>
+            <div id="related-posts"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <div id="footer-placeholder"></div>
+  <div id="float-placeholder"></div>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const posts = JSON.parse(localStorage.getItem('blogPosts') || '[]');
+      const post = posts.find(p => p.id === id) || posts[0];
+
+      if (!post) { document.getElementById('post-title').textContent = 'Article not found'; return; }
+
+      document.title = post.title + ' | Dr. Samarthana Vijaykumar';
+      document.getElementById('post-hero').textContent = post.emoji;
+      document.getElementById('post-category').textContent = post.category;
+      document.getElementById('post-category-breadcrumb').textContent = post.category;
+      document.getElementById('post-title').textContent = post.title;
+      document.getElementById('post-date').textContent = '📅 ' + post.date;
+      document.getElementById('post-read-time').textContent = '⏱ ' + post.readTime + ' read';
+
+      // Full content (expand excerpt for demo)
+      const fullContent = `
+        <p>${post.excerpt}</p>
+        <h2>Understanding the Basics</h2>
+        <p>Managing your health requires both medical expertise and lifestyle awareness. As your physician, I always emphasize that prevention is far more effective than treatment. The good news is that small, consistent lifestyle changes can make a huge difference in your overall health outcomes.</p>
+        <h2>Key Warning Signs to Watch For</h2>
+        <ul>
+          <li>Unexplained fatigue lasting more than two weeks</li>
+          <li>Sudden changes in weight (gain or loss) without cause</li>
+          <li>Frequent thirst or urination (may indicate blood sugar issues)</li>
+          <li>Persistent headaches or vision changes</li>
+          <li>Shortness of breath during normal activities</li>
+        </ul>
+        <h2>What You Can Do Today</h2>
+        <p>Start with these evidence-backed habits: maintain a balanced diet rich in vegetables and whole grains, exercise for at least 30 minutes five days a week, sleep 7–8 hours every night, and stay hydrated. These fundamentals form the foundation of good health.</p>
+        <h2>When to See a Doctor</h2>
+        <p>If you experience any of the warning signs above, or if you have a family history of this condition, please do not delay seeking medical advice. Early diagnosis leads to significantly better outcomes.</p>
+        <p>At Samarthana Clinic, we offer comprehensive consultations tailored to your individual health profile. <a href="book.html" style="color:var(--primary)">Book an appointment</a> today for a personalized evaluation.</p>
+      `;
+      document.getElementById('post-content').innerHTML = fullContent;
+
+      // Related posts
+      const related = posts.filter(p => p.id !== post.id && p.published).slice(0, 3);
+      const relContainer = document.getElementById('related-posts');
+      if (relContainer) {
+        relContainer.innerHTML = related.map(p => `
+          <a href="blog-post.html?id=${p.id}" style="display:flex;gap:12px;margin-bottom:16px;text-decoration:none">
+            <div style="width:50px;height:50px;border-radius:8px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">${p.emoji}</div>
+            <div>
+              <div style="font-size:var(--text-sm);font-weight:var(--fw-medium);color:var(--navy);line-height:1.4">${p.title}</div>
+              <div style="font-size:var(--text-xs);color:var(--gray-400);margin-top:2px">${p.readTime} read</div>
+            </div>
+          </a>`).join('');
+      }
+    });
+  </script>
+</body>
+</html>

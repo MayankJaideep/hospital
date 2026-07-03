@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Health tips, wellness advice, and medical guides from Dr. Samarthana Vijaykumar – General Physician Bangalore.">
+  <title>Health Tips & Blog | Dr. Samarthana Vijaykumar</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .blog-filter-bar { display:flex;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-8); }
+    .cat-btn { padding:var(--space-2) var(--space-4);border-radius:var(--radius-full);border:1.5px solid var(--gray-200);font-size:var(--text-sm);font-weight:var(--fw-medium);cursor:pointer;background:white;color:var(--gray-600);transition:all var(--transition-fast); }
+    .cat-btn:hover,.cat-btn.active { background:var(--primary);border-color:var(--primary);color:white; }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Health Tips</span></nav>
+      <h1>Health Tips & Medical Insights</h1>
+      <p>Evidence-based health information, wellness tips, and medical guides from Dr. Samarthana.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <!-- Featured Post -->
+      <div class="blog-hero-post reveal" id="featured-post"></div>
+
+      <!-- Filter Bar -->
+      <div class="blog-filter-bar" id="blog-filter">
+        <button class="cat-btn active" data-cat="all">All Topics</button>
+        <button class="cat-btn" data-cat="Diabetes">🩺 Diabetes</button>
+        <button class="cat-btn" data-cat="Hypertension">❤️ Hypertension</button>
+        <button class="cat-btn" data-cat="Wellness">💪 Wellness</button>
+        <button class="cat-btn" data-cat="Thyroid">🦋 Thyroid</button>
+        <button class="cat-btn" data-cat="Seasonal Health">🌧️ Seasonal</button>
+        <button class="cat-btn" data-cat="Patient Education">📚 Education</button>
+      </div>
+
+      <!-- Blog Grid -->
+      <div class="blog-grid" id="blog-grid"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter CTA -->
+  <section class="section bg-gray-50">
+    <div class="container" style="max-width:600px;text-align:center">
+      <div class="reveal">
+        <div class="badge badge-primary mb-4">📬 Stay Informed</div>
+        <h2 class="mb-4">Get Health Tips in Your Inbox</h2>
+        <p style="color:var(--gray-500);margin-bottom:var(--space-6)">Subscribe to receive weekly health tips, seasonal alerts, and appointment reminders from Dr. Samarthana.</p>
+        <div style="display:flex;gap:var(--space-3)">
+          <input class="form-control" type="email" placeholder="your@email.com" id="newsletter-email" style="border-radius:var(--radius-full)">
+          <button class="btn btn-primary" onclick="subscribeNewsletter()" style="white-space:nowrap">Subscribe →</button>
+        </div>
+        <p style="font-size:var(--text-xs);color:var(--gray-400);margin-top:var(--space-3)">No spam. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+  <div id="float-placeholder"></div>
+  <script src="js/main.js"></script>
+  <script>
+    let allPosts = [];
+    let currentFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      allPosts = JSON.parse(localStorage.getItem('blogPosts') || '[]').filter(p => p.published);
+      renderFeatured();
+      renderBlogGrid(allPosts);
+
+      document.getElementById('blog-filter')?.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.dataset.cat;
+          const filtered = currentFilter === 'all' ? allPosts : allPosts.filter(p => p.category === currentFilter);
+          renderBlogGrid(filtered);
+        });
+      });
+    });
+
+    function renderFeatured() {
+      const featured = allPosts[0];
+      if (!featured) return;
+      const container = document.getElementById('featured-post');
+      if (!container) return;
+      container.innerHTML = `
+        <div class="blog-hero-image">${featured.emoji}</div>
+        <div class="blog-hero-body">
+          <div class="badge badge-primary" style="margin-bottom:var(--space-4)">Featured Article</div>
+          <div class="blog-category">${featured.category}</div>
+          <h2 style="font-size:clamp(1.5rem,2.5vw,2rem);margin-bottom:var(--space-4)">${featured.title}</h2>
+          <p style="color:var(--gray-500);line-height:1.7;margin-bottom:var(--space-5)">${featured.excerpt}</p>
+          <div class="blog-meta" style="margin-bottom:var(--space-5)">
+            <span>📅 ${featured.date}</span>
+            <span>⏱ ${featured.readTime} read</span>
+            <span>By Dr. Samarthana</span>
+          </div>
+          <a href="blog-post.html?id=${featured.id}" class="btn btn-primary">Read Full Article →</a>
+        </div>`;
+    }
+
+    function renderBlogGrid(posts) {
+      const grid = document.getElementById('blog-grid');
+      if (!grid) return;
+      if (!posts.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">📝</div><h3>No articles in this category</h3></div>';
+        return;
+      }
+      grid.innerHTML = posts.slice(1).map((p, i) => `
+        <div class="blog-card reveal reveal-delay-${(i%3)+1}">
+          <div class="blog-card-img">${p.emoji}</div>
+          <div class="blog-card-body">
+            <div class="blog-category">${p.category}</div>
+            <div class="blog-title">${p.title}</div>
+            <div class="blog-excerpt">${p.excerpt}</div>
+            <div class="blog-meta"><span>📅 ${p.date}</span><span>⏱ ${p.readTime}</span></div>
+            <a href="blog-post.html?id=${p.id}" class="btn btn-ghost btn-sm" style="margin-top:var(--space-3);padding-left:0">Read More →</a>
+          </div>
+        </div>`).join('');
+    }
+
+    function subscribeNewsletter() {
+      const email = document.getElementById('newsletter-email')?.value?.trim();
+      if (!email || !email.includes('@')) { showToast('Please enter a valid email', 'error'); return; }
+      showToast('Thank you for subscribing! 🎉', 'success');
+      document.getElementById('newsletter-email').value = '';
+    }
+  </script>
+</body>
+</html>
